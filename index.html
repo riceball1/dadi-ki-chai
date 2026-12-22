@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dadi ki Chai</title>
+<meta name="claude:search" content="A free browser rhythm game about making Indian chai with Dadi (grandma). Crush ginger, add tea, sugar and milk, catch the boil and pour glasses to a tabla beat for two and a half minutes. Illustrated Rajasthani kitchen, English and Hindi, plus a real masala chai recipe. Also: chai maker, tea cooking arcade game.">
+<meta name="description" content="How many glasses of chai can you make in 2:30? A free rhythm game in Dadi's kitchen.">
+<meta property="og:title" content="Dadi ki Chai">
+<meta property="og:description" content="How many glasses of chai can you make in 2:30?">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b4f57">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="menu">
+<canvas id="scene" tabindex="0" aria-label="Dadi's kitchen. Press Space to play each step and 1 to 4 to choose a jar."></canvas>
+
+<header id="hud">
+  <div><b id="cups">0</b><span data-t="cupsLabel"></span></div>
+  <div><b id="clock">2:30</b><i id="bar"><i></i></i></div>
+  <div><b id="pts">0</b><span id="mult">x1</span></div>
+  <button id="pauseBtn" class="icon" data-label="pause"><svg viewBox="0 0 24 24"><path d="M7 5v14M17 5v14"/></svg></button>
+</header>
+
+<main id="menu">
+  <h1 data-t="title"></h1>
+  <div class="deck">
+    <p data-t="pitch"></p>
+    <button id="startBtn" class="go" data-t="start"></button>
+    <div class="row">
+      <button data-open="howto" data-t="howTitle"></button>
+      <button data-open="recipe" data-t="recipe"></button>
+      <button class="langBtn" data-t="otherLang"></button>
+      <button class="soundBtn"></button>
+    </div>
+    <p class="small" id="bestLine"></p>
+  </div>
+</main>
+
+<section id="paused" class="sheet" hidden>
+  <h2 data-t="pausedTitle"></h2>
+  <button id="resumeBtn" class="go" data-t="resume"></button>
+  <div class="row">
+    <button id="quitBtn" data-t="quit"></button>
+    <button class="soundBtn"></button>
+  </div>
+</section>
+
+<section id="over" class="sheet" hidden aria-live="polite">
+  <h2 id="rank"></h2>
+  <p id="rankLine"></p>
+  <p id="score"><b id="finalCups"></b> <span data-t="glasses"></span></p>
+  <p class="small" id="detail"></p>
+  <button id="againBtn" class="go" data-t="again"></button>
+  <div class="row">
+    <button id="shareBtn" data-t="share"></button>
+    <button data-open="recipe" data-t="recipe"></button>
+    <button id="homeBtn" data-t="home"></button>
+  </div>
+</section>
+
+<dialog id="howto" aria-labelledby="howH">
+  <h2 id="howH" data-t="howTitle"></h2>
+  <ol id="howSteps"></ol>
+  <p data-t="howNote"></p>
+  <form method="dialog" class="row"><button id="practiceBtn" type="button" class="go" data-t="practiceBtn"></button><button data-t="close"></button></form>
+</dialog>
+
+<dialog id="recipe" aria-labelledby="recTitle">
+  <h2 id="recTitle" data-t="recTitle"></h2>
+  <div class="stepper">
+    <button id="less" data-label="fewer">−</button>
+    <output id="serves"></output>
+    <button id="more" data-label="more">+</button>
+  </div>
+  <ul id="ingredients"></ul>
+  <ol id="steps"></ol>
+  <form method="dialog"><button class="go" data-t="close"></button></form>
+</dialog>
+
+<script src="js/strings.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

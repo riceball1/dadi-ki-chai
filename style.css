@@ -1,0 +1,61 @@
+@font-face{font-family:Yatra;src:url(fonts/yatra-one-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Yatra;src:url(fonts/yatra-one-devanagari-400-normal.woff2);unicode-range:U+900-97F,U+200C-200D,U+20B9,U+25CC;font-display:swap}
+@font-face{font-family:Baloo;font-weight:500;src:url(fonts/baloo-2-latin-500-normal.woff2);font-display:swap}
+@font-face{font-family:Baloo;font-weight:700;src:url(fonts/baloo-2-latin-700-normal.woff2);font-display:swap}
+@font-face{font-family:Baloo;font-weight:500;src:url(fonts/baloo-2-devanagari-500-normal.woff2);unicode-range:U+900-97F,U+200C-200D,U+20B9,U+25CC;font-display:swap}
+@font-face{font-family:Baloo;font-weight:700;src:url(fonts/baloo-2-devanagari-700-normal.woff2);unicode-range:U+900-97F,U+200C-200D,U+20B9,U+25CC;font-display:swap}
+
+/* One palette on purpose: a painted kitchen looks the same in light and dark mode. */
+:root{color-scheme:light;--wall:#0b4f57;--cream:#fff1d0;--ink:#2b1430;--gold:#f7b51d;--red:#c92a2a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--wall)}
+body{color:var(--cream);font:500 17px/1.4 Baloo,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:0}
+h1,h2{font:400 40px/1.1 Yatra,Baloo,serif;margin:0}
+p{margin:0}
+.small{font-size:15px}
+
+button{font:700 17px/1.1 Baloo,system-ui,sans-serif;min-height:44px;padding:8px 16px;border:2px solid currentColor;border-radius:10px;background:none;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.go{background:var(--gold);color:var(--ink);border-color:var(--ink);box-shadow:0 5px 0 var(--ink);font-size:23px;min-height:58px;padding:10px 32px}
+.go:hover{background:#ffc83f}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.row button:hover{background:#ffffff26}
+
+#hud{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(100%,620px);padding:30px 14px 0;display:grid;grid-template-columns:1fr 1.1fr 1.1fr 44px;gap:10px;align-items:start;pointer-events:none}
+#hud b{display:block;font:400 34px/1 Yatra,Baloo,serif;font-variant-numeric:tabular-nums}
+#hud span{font-weight:700;font-size:15px;line-height:1.2}
+#hud .hot{color:var(--gold)}
+#hud.low #clock{color:#ffb3a0}
+#bar{display:block;height:7px;margin-top:7px;border-radius:4px;background:#0006;overflow:hidden}
+#bar i{display:block;height:100%;background:var(--gold);transform-origin:left}
+.icon{pointer-events:auto;padding:0;width:44px;height:44px;background:#0b4f57cc}
+.icon svg{width:22px;stroke:currentColor;stroke-width:4;stroke-linecap:round;fill:none;vertical-align:middle}
+.menu #hud,.over #hud{display:none}
+
+#menu{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;pointer-events:none;overflow:auto}
+.menu #menu{display:flex}
+#menu>*{pointer-events:auto}
+#menu h1{font-size:clamp(42px,min(13vw,10vh),92px);padding:clamp(10px,3vh,34px) 12px 0;text-shadow:0 4px 0 var(--ink)}
+.deck{width:100%;padding:clamp(14px,3vh,28px) 16px calc(clamp(14px,3vh,28px) + env(safe-area-inset-bottom,0px));display:grid;gap:14px;justify-items:center;background:var(--red);border-top:8px solid var(--gold)}
+.deck p{max-width:34em;text-wrap:balance}
+
+.sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,560px);max-height:100%;overflow:auto;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px));display:grid;gap:12px;justify-items:center;text-align:center;background:var(--red);border:solid var(--gold);border-width:8px 0 0}
+@media(min-width:561px){.sheet{border-width:8px;border-radius:20px;bottom:20px}}
+#score b{font:400 64px/1 Yatra,serif;color:var(--gold)}
+#score{font-size:21px;font-weight:700}
+
+dialog{width:min(100% - 24px,520px);max-height:calc(100% - 24px);overflow:auto;padding:24px 22px;border:6px solid var(--red);border-radius:18px;background:var(--cream);color:var(--ink)}
+dialog::backdrop{background:#2b1430b3}
+dialog h2{font-size:32px}
+.stepper{display:flex;align-items:center;gap:14px;margin:14px 0 6px;font-weight:700}
+.stepper button{width:44px;padding:0;font-size:24px}
+#ingredients{list-style:none;margin:0 0 12px;padding:0}
+#ingredients li{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-bottom:1px solid #2b143033}
+#ingredients b{white-space:nowrap}
+#steps,#howSteps{padding-left:22px;margin:12px 0 18px}
+#steps li,#howSteps li{margin-bottom:6px}
+dialog form{text-align:center;margin-top:18px;align-items:center}
+@media(max-height:520px){.sheet,.deck{gap:8px;padding-block:10px}.go{min-height:46px;font-size:19px}h2{font-size:28px}#score b{font-size:40px}#menu h1{font-size:34px;padding-top:4px}}
